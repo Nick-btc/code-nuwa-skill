@@ -1,0 +1,4 @@
+interface:
+  display_name: "code-nuwa-skill"
+  short_description: "Extract project lessons into reusable, evolving skills."
+  default_prompt: "Use $code-nuwa-skill to learn this project and generate a reusable evolving Skill."
