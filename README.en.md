@@ -1,8 +1,8 @@
 # code-nuwa-skill
 
-code-nuwa-skill is a meta-skill for learning from real software projects and turning those lessons into new, reusable, self-evolving development Skills.
+code-nuwa-skill is a meta-skill for learning from real software projects and turning those lessons into new, reusable, self-evolving Codex Skill packages.
 
-It does not merely summarize a codebase. It studies project evidence, extracts technology-independent software engineering judgment, and generates a ready-to-use Skill prompt for future agents to use when designing, coding, reviewing, fixing, or reflecting on similar problems.
+It does not merely summarize a codebase or output a loose prompt. It studies project evidence, extracts technology-independent software engineering judgment, writes that judgment into a generated `SKILL.md`, and creates a ready-to-install skill directory for future agents to use when designing, coding, reviewing, fixing, or reflecting on similar problems.
 
 Inspired by [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill).
 
@@ -17,10 +17,11 @@ Inspired by [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill).
   - Removes language, framework, library, vendor, platform, and operating-system details.
   - Produces lessons that can transfer across stacks, team sizes, domains, and runtime environments.
 
-- **Generates complete Skill prompts**
-  - Outputs a reusable Skill prompt, not a plain analysis report.
-  - Each generated Skill includes core lessons, applicable scenarios, and anti-patterns.
-  - The built-in output structure keeps future generations stable and consistent.
+- **Creates complete Skill packages**
+  - Generates a standard skill directory instead of stopping at prompt text.
+  - Writes the generated guidance into `SKILL.md`.
+  - Adds optional discovery metadata through `agents/openai.yaml`.
+  - Adds references only when future use needs durable project evidence.
 
 - **Built-in self-evolution**
   - Generated Skills include `/log_error` and `/suggest_upgrade` protocols.
@@ -33,12 +34,26 @@ Inspired by [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill).
 
 ## What It Generates
 
-The Skill generates prompts with a structure like this:
+The skill creates a package like this:
+
+```text
+[generated-skill-name]/
+  SKILL.md
+  agents/openai.yaml
+  references/        # optional
+```
+
+The generated `SKILL.md` follows a structure like this:
 
 ```markdown
-# Skill Name: [name distilled from the project theme]
-# Version: v1.0
-# Changelog
+---
+name: [project-derived-skill-name]
+description: [When to use this generated skill.]
+---
+
+# [Project-derived skill name]
+
+## Purpose
 
 ## Core Lessons
 1. **Lesson Name**
@@ -47,8 +62,6 @@ The Skill generates prompts with a structure like this:
    - Anti-pattern: ...
 
 ## Usage Guidance
-- Before proposing code or design changes, check whether these lessons apply.
-- After each code or design output, provide one matched lesson and one potential risk.
 
 ## Self-Evolution Mechanism
 - `/log_error`
@@ -61,8 +74,8 @@ The Skill generates prompts with a structure like this:
 
 ```text
 code-nuwa-skill/
-  SKILL.md             # Core Skill instructions
-  agents/openai.yaml   # Metadata for Skill discovery and display
+  SKILL.md             # Core meta-skill instructions
+  agents/openai.yaml   # Metadata for skill discovery and display
 ```
 
 ## Installation
@@ -94,24 +107,22 @@ Restart or refresh your Codex session, then invoke the skill with `$code-nuwa-sk
 Invoke it with:
 
 ```text
-Use $code-nuwa-skill to learn this project and generate a reusable evolving Skill.
+Use $code-nuwa-skill to learn this project and generate a reusable evolving Skill package.
 ```
 
 Then provide project context such as source code, design notes, failure retrospectives, commit history, issue records, or a short project review.
+
+By default, the skill should create a physical skill folder. If you only want the generated prompt text, explicitly ask for prompt-only output.
 
 ## When To Use It
 
 Use this project when you want to:
 
-- Create a reusable Skill from a software project.
+- Create a reusable Codex Skill from a software project.
 - Convert a project retrospective into executable guidance for future development.
 - Preserve lessons from incidents, rewrites, prototypes, or long-term maintenance.
-- Build a self-evolving prompt that records failed advice and continuously improves.
+- Build a self-evolving skill that records failed advice and continuously improves.
 
 ## Validation
 
-The Skill structure has been validated with the local Skill validator:
-
-```text
-Skill is valid!
-```
+The expected generated output is a standard skill package containing at least `SKILL.md` and optional discovery metadata.
